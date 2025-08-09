@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
+     <link rel="icon" type="image/png" href="img/Imagen de WhatsApp 2025-07-19 a las 12.28.46_7f9e5a9f.jpg">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-image: url('img/fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 60px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(3px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #444;
+        }
+
+        fieldset {
+            border: 2px solid #7db7d4;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 0 10px;
+            color: #2b5d78;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .bot2 {
+            margin-top: 25px;
+            width: 100%;
+            background-color: #4faac2;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .bot2:hover {
+            background-color: #3c8fa7;
+        }
+
+        .links {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 5px 10px;
+            text-decoration: none;
+            color: #4faac2;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .links a:hover {
+            color: #3c8fa7;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 10px 20px;
+            background-color: #5da6c4;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #428aa3;
+        }
+        
+@media (max-width: 480px) {
+    .contenedor {
+        margin: 10px;
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    p {
+        font-size: 0.95rem;
+    }
+    .boton-formulario,
+    .boton-volver {
+        width: 90%;
+        text-align: center;
+    }
+}
+        
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>UrbanCheck</h1>
+        <h2>Inicia sesión aquí</h2>
+
+        <form action="inicio.php" method="POST">
+            <fieldset>
+                <legend>Inicio de sesión</legend>
+
+                <label for="Correo">Correo:</label>
+                <input type="email" id="Correo" name="Correo" required>
+
+                <label for="contrasena">Ingrese una contraseña:</label>
+                <input type="password" id="contrasena" name="contrasena" required>
+
+                <input type="submit" value="Iniciar" class="bot2">
+
+                <div class="links">
+                    <a href="registrarse.html">Registrarse</a>
+                </div>
+            </fieldset>
+        </form>
+
+        <a href="principal.html" class="back-button">← Regresar</a>
+        <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === '1') {
+        alert("Correo o contraseña incorrectos. Inténtalo de nuevo.");
+    }
+      </script>
+    </div>
+
+</body>
+</html>
+

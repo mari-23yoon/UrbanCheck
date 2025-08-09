@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanCheck</title>
+    <link rel="icon" type="image/png" href="img/Imagen de WhatsApp 2025-07-19 a las 12.28.46_7f9e5a9f.jpg">
+    <style>
+    body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url('img/fondo.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #333;
+}
+
+
+header {
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5em;
+    letter-spacing: 1px;
+}
+
+.menu-button {
+    background-color: #64b7d3;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.menu-button:hover {
+    background-color: #51a2bb;
+}
+
+
+.menu-dropdown {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 30px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+.menu-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+.menu-dropdown a:hover {
+    background-color: #f2f2f2;
+}
+
+
+.welcome {
+    background-color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    padding: 25px 15px;
+    font-weight: bold;
+    font-size: 1.2em;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-top: 10px;
+}
+
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 50px 20px;
+    flex-wrap: wrap;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(3px);
+    border-radius: 20px;
+    margin: 30px auto;
+    width: 85%;
+    max-width: 900px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.option {
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s, opacity 0.3s;
+}
+.option:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+.option img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 12px;
+}
+.option p {
+    margin: 0;
+    font-weight: bold;
+    font-size: 1.05em;
+}@media (max-width: 768px) {
+    .contenedor {
+        margin: 20px;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .contenedor {
+        margin: 10px;
+        padding: 15px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    p {
+        font-size: 0.95rem;
+    }
+    .boton-formulario,
+    .boton-volver {
+        width: 90%;
+        text-align: center;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">UrbanCheck</div>
+        <button class="menu-button" onclick="toggleMenu()">menu</button>
+
+        <div id="menuDropdown" class="menu-dropdown">
+            <a href="registrarse.html">Registrarse</a>
+            <a href="inicio.html">Iniciar sesión</a>
+        </div>
+    </header>
+
+    <div class="welcome">
+        Bienvenido a UrbanCheck donde te mantendremos comunicado las 24h
+    </div>
+
+    <div class="options">
+        <a href="ver.php" class="option">
+            <img src="img/eye-svgrepo-com.svg" alt="ver reportes">
+            <p>ver reportes</p>
+        </a>
+        <a href="reporte.html" class="option">
+            <img src="img/folders-svgrepo-com.svg" alt="hacer un reporte">
+            <p>hacer un reporte</p>
+        </a>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("menuDropdown");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+
+    
+        window.onclick = function(event) {
+            const menu = document.getElementById("menuDropdown");
+            const button = document.querySelector('.menu-button');
+            if (!menu.contains(event.target) && !button.contains(event.target)) {
+                menu.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
